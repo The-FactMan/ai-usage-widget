@@ -4,8 +4,8 @@
 
 **Claude·Codex 사용량 한도(세션 / 주간)를, 창을 열어보지 않고도 작업표시줄·메뉴바 한 번의 시선으로**
 
-[![Latest Release](https://img.shields.io/github/v/release/KimGiJeong1101/ai-usage-widget?label=release&color=4a9eff&style=flat-square)](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/KimGiJeong1101/ai-usage-widget/release.yml?label=build&style=flat-square)](https://github.com/KimGiJeong1101/ai-usage-widget/actions/workflows/release.yml)
+[![Latest Release](https://img.shields.io/github/v/release/The-FactMan/ai-usage-widget?label=release&color=4a9eff&style=flat-square)](https://github.com/The-FactMan/ai-usage-widget/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/The-FactMan/ai-usage-widget/release.yml?label=build&style=flat-square)](https://github.com/The-FactMan/ai-usage-widget/actions/workflows/release.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-6e6e6e?style=flat-square)](#-다운로드)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 
@@ -209,10 +209,10 @@ Python 설치 없이 바로 쓸 수 있는 빌드입니다. 아래 링크는 항
 
 | OS | 형식 | 다운로드 |
 | :---: | :---: | :---: |
-| 💻 Windows | 설치형 (.msi, 시작 메뉴·바탕화면 바로가기 생성) | **[다운로드](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget.msi)** |
-| 💻 Windows | 포터블 (.zip) | **[다운로드](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget-win.zip)** |
-| 🍎 macOS (Apple Silicon) | 디스크 이미지 (.dmg) | **[다운로드](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.dmg)** |
-| 🍎 macOS (Apple Silicon) | 앱 번들 (.zip) | **[다운로드](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.zip)** |
+| 💻 Windows | 설치형 (.msi, 시작 메뉴·바탕화면 바로가기 생성) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget.msi)** |
+| 💻 Windows | 포터블 (.zip) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-win.zip)** |
+| 🍎 macOS (Apple Silicon) | 디스크 이미지 (.dmg) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.dmg)** |
+| 🍎 macOS (Apple Silicon) | 앱 번들 (.zip) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.zip)** |
 
 </div>
 
@@ -438,7 +438,7 @@ flowchart TD
 - 릴리즈에는 `AIUsageWidget-win.zip`처럼 고정된 이름(자동 업데이트/README
   다운로드 링크가 항상 최신을 가리키게 하는 이름)과, 사람이 알아보기
   쉽게 버전이 붙은 사본(`AIUsageWidget-0.6.1-win.zip`)이 같이 올라갑니다. 후자는
-  [Releases 페이지](https://github.com/KimGiJeong1101/ai-usage-widget/releases)에서만
+  [Releases 페이지](https://github.com/The-FactMan/ai-usage-widget/releases)에서만
   볼 수 있습니다. v0.6.1에서 고정 이름이 `ClaudeUsageWidget-`에서 `AIUsageWidget-`으로
   바뀌었고, v0.6.0 이하의 자동 업데이트를 위해 같은 파일을 `ClaudeUsageWidget-win.zip`으로도
   계속 올립니다.

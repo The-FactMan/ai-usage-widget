@@ -19,7 +19,7 @@
 ## 2. 클론 & 가상환경
 
 ```bash
-git clone https://github.com/KimGiJeong1101/ai-usage-widget.git
+git clone https://github.com/The-FactMan/ai-usage-widget.git
 cd ai-usage-widget
 
 python -m venv .venv

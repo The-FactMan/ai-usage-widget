@@ -4,8 +4,8 @@
 
 **Your Claude and Codex usage limits (session / weekly), one glance at the taskbar or menu bar away — no window to open**
 
-[![Latest Release](https://img.shields.io/github/v/release/KimGiJeong1101/ai-usage-widget?label=release&color=4a9eff&style=flat-square)](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest)
-[![Build](https://img.shields.io/github/actions/workflow/status/KimGiJeong1101/ai-usage-widget/release.yml?label=build&style=flat-square)](https://github.com/KimGiJeong1101/ai-usage-widget/actions/workflows/release.yml)
+[![Latest Release](https://img.shields.io/github/v/release/The-FactMan/ai-usage-widget?label=release&color=4a9eff&style=flat-square)](https://github.com/The-FactMan/ai-usage-widget/releases/latest)
+[![Build](https://img.shields.io/github/actions/workflow/status/The-FactMan/ai-usage-widget/release.yml?label=build&style=flat-square)](https://github.com/The-FactMan/ai-usage-widget/actions/workflows/release.yml)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-6e6e6e?style=flat-square)](#-download)
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white)](pyproject.toml)
 
@@ -211,10 +211,10 @@ No Python install needed — these are ready-to-run builds. The links below alwa
 
 | OS | Format | Download |
 | :---: | :---: | :---: |
-| 💻 Windows | Installer (.msi, adds Start Menu / desktop shortcuts) | **[Download](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget.msi)** |
-| 💻 Windows | Portable (.zip) | **[Download](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget-win.zip)** |
-| 🍎 macOS (Apple Silicon) | Disk image (.dmg) | **[Download](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.dmg)** |
-| 🍎 macOS (Apple Silicon) | App bundle (.zip) | **[Download](https://github.com/KimGiJeong1101/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.zip)** |
+| 💻 Windows | Installer (.msi, adds Start Menu / desktop shortcuts) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget.msi)** |
+| 💻 Windows | Portable (.zip) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-win.zip)** |
+| 🍎 macOS (Apple Silicon) | Disk image (.dmg) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.dmg)** |
+| 🍎 macOS (Apple Silicon) | App bundle (.zip) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.zip)** |
 
 </div>
 
@@ -454,7 +454,7 @@ different crash found in real use. More detail below.
   the auto-updater and README download links use it to always point at the
   latest release) and a versioned copy
   (`AIUsageWidget-0.6.1-win.zip`) for humans to tell builds apart. The latter
-  is only visible on the [Releases page](https://github.com/KimGiJeong1101/ai-usage-widget/releases).
+  is only visible on the [Releases page](https://github.com/The-FactMan/ai-usage-widget/releases).
   In v0.6.1 the fixed names changed from `ClaudeUsageWidget-` to `AIUsageWidget-`;
   the same ZIP is still uploaded as `ClaudeUsageWidget-win.zip` so v0.6.0 and
   earlier can keep updating themselves.
