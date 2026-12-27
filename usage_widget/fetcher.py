@@ -60,6 +60,10 @@ class SessionExpiredError(Exception):
 # 서버가 잠깐 장애(5xx)가 나거나 요청 횟수 제한(429)에 걸리기만 해도 멀쩡한
 # 세션을 두고 Chrome 로그인 창이 불쑥 떠버렸다. 그런 일시적인 오류는 그냥
 # "이번 갱신 실패"로 처리하고 다음 주기에 다시 시도하면 된다.
+#
+# 403은 Cloudflare가 봇 확인 화면(challenge)으로 막을 때도 온다. 그때는 cf-mitigated
+# 헤더가 붙으므로 일시적인 오류로 처리한다.
+# https://developers.cloudflare.com/cloudflare-challenges/challenge-types/challenge-pages/detect-response/
 _SESSION_EXPIRED_STATUSES = (401, 403)
 
 
@@ -67,8 +71,11 @@ def _check_status(response, what: str) -> None:
     if response.status == 200:
         return
     message = f"{what} returned {response.status}"
+    if response.headers.get("cf-mitigated") == "challenge":
+        raise RuntimeError(f"{message} (Cloudflare challenge)")
     if response.status in _SESSION_EXPIRED_STATUSES:
-        raise SessionExpiredError(message)
+        # 헤더 없는 다른 차단은 여기서 못 가린다. 로그인 만료(JSON)와 구분할 단서로 응답 형식을 남긴다.
+        raise SessionExpiredError(f"{message} ({response.headers.get('content-type')})")
     raise RuntimeError(message)
 
 

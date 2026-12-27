@@ -305,7 +305,9 @@ def _fetch_with_relogin(before_login: Optional[Callable[[], None]] = None):
             usage, _account_info = codex_fetcher.fetch()
             return usage
         return fetch_usage()
-    except SessionExpiredError:
+    except SessionExpiredError as exc:
+        # 아래에서 다른 예외로 바뀌거나 로그인 창으로 넘어가면 원인이 사라지므로 먼저 남긴다.
+        error_log.log_failure("session", exc)
         if runtime.multi_service():
             # 만료 시 백그라운드에서 인증 창을 열지 않고 클릭을 기다린다.
             raise _LoginCancelledError("session.expired") from None

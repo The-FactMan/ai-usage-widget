@@ -13,15 +13,16 @@ from usage_widget import fetcher
 
 
 class _FakeResponse:
-    def __init__(self, status, payload):
+    def __init__(self, status, payload, headers=None):
         self.status = status
+        self.headers = headers or {}
         self._payload = payload
 
     def json(self):
         return self._payload
 
 
-def _install_fake_playwright(monkeypatch, tmp_path, orgs_status=200, usage_status=200, usage_payload=None):
+def _install_fake_playwright(monkeypatch, tmp_path, orgs_status=200, usage_status=200, usage_payload=None, headers=None):
     if usage_payload is None:
         usage_payload = {
             "five_hour": {"utilization": 17, "resets_at": None},
@@ -31,8 +32,8 @@ def _install_fake_playwright(monkeypatch, tmp_path, orgs_status=200, usage_statu
     class _FakeRequestContext:
         def get(self, url):
             if "usage" in url:
-                return _FakeResponse(usage_status, usage_payload)
-            return _FakeResponse(orgs_status, [{"uuid": "org-1"}])
+                return _FakeResponse(usage_status, usage_payload, headers)
+            return _FakeResponse(orgs_status, [{"uuid": "org-1"}], headers)
 
     class _FakeContext:
         request = _FakeRequestContext()
@@ -67,6 +68,21 @@ def _install_fake_playwright(monkeypatch, tmp_path, orgs_status=200, usage_statu
 def test_auth_failures_are_session_expired(tmp_path, monkeypatch, status):
     _install_fake_playwright(monkeypatch, tmp_path, orgs_status=status)
     with pytest.raises(fetcher.SessionExpiredError):
+        fetcher.fetch_usage()
+
+
+def test_cloudflare_challenge_is_not_session_expired(tmp_path, monkeypatch):
+    """Cloudflare가 봇 확인 화면으로 막아도 403이 온다. 이걸 세션 만료로 보면 멀쩡한
+    로그인을 두고 로그아웃 상태로 넘어가서 자동 갱신이 멈춘다."""
+    _install_fake_playwright(monkeypatch, tmp_path, orgs_status=403, headers={"cf-mitigated": "challenge"})
+    with pytest.raises(RuntimeError, match="Cloudflare"):
+        fetcher.fetch_usage()
+
+
+def test_session_expired_message_tells_response_type(tmp_path, monkeypatch):
+    """403이 로그인 만료(JSON)인지 다른 차단(HTML)인지 error.log만 보고 가릴 수 있어야 한다."""
+    _install_fake_playwright(monkeypatch, tmp_path, orgs_status=403, headers={"content-type": "text/html"})
+    with pytest.raises(fetcher.SessionExpiredError, match="403.*text/html"):
         fetcher.fetch_usage()
 
 

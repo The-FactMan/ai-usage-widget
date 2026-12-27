@@ -9,7 +9,7 @@
 
 import pytest
 
-from usage_widget import main, runtime
+from usage_widget import error_log, main, runtime
 from usage_widget.fetcher import AccountInfo, SessionExpiredError
 
 
@@ -110,3 +110,17 @@ def test_background_relogin_shows_tray_notification(monkeypatch, fresh_state):
     assert len(icon.notifications) == 1
     title, message = icon.notifications[0]
     assert str(main.LOGIN_TIMEOUT_SECONDS // 60) in message
+
+
+def test_expired_session_is_written_to_error_log(monkeypatch, fresh_state):
+    """여러 서비스 흐름(Windows)은 만료되면 로그인 창 없이 갱신을 멈춘다. 예전엔 이때
+    error.log에 아무것도 안 남아서, 왜 멈췄는지 알 수 없었다."""
+    monkeypatch.setattr(runtime, "official_codex", True)
+    monkeypatch.setattr(runtime, "service", "claude")
+    monkeypatch.setattr(main, "close_usage_popup", lambda: None)
+    monkeypatch.setattr(main, "fetch_usage", _expired)
+
+    assert main._manual_refresh(_FakeIcon()) is None
+
+    assert main._logged_out is True
+    assert "SessionExpiredError: expired" in error_log.error_log_path().read_text(encoding="utf-8")
