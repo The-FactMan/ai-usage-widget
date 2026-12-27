@@ -7,6 +7,10 @@
    파일을 읽는 경우)도 죽지 않고 알려진 필드만 골라서 읽어야 한다.
 """
 
+from pathlib import Path
+
+import pytest
+
 from usage_widget import config as config_mod
 
 
@@ -41,9 +45,10 @@ def test_load_ignores_unknown_fields(tmp_path, monkeypatch):
     assert loaded.refresh_seconds == 42
 
 
-def test_load_falls_back_to_defaults_on_corrupt_file(tmp_path, monkeypatch):
+@pytest.mark.parametrize("content", [b"{not valid json", b"\xff\xfe\x00"])
+def test_load_falls_back_to_defaults_on_corrupt_file(tmp_path, monkeypatch, content):
     fake_path = tmp_path / "config.json"
-    fake_path.write_text("{not valid json", encoding="utf-8")
+    fake_path.write_bytes(content)
     monkeypatch.setattr(config_mod, "config_path", lambda: fake_path)
 
     loaded = config_mod.Config.load()
@@ -160,3 +165,50 @@ def test_settings_save_caps_refresh_interval_at_one_day(tmp_path, monkeypatch):
     api = webui._SettingsApi(config_mod.Config.load(), on_saved=None)
     api.save({"refresh_seconds": 5000000})
     assert config_mod.Config.load().refresh_seconds == 86400
+
+
+def _lock_config_reads(monkeypatch, times):
+    """백신·검색 색인기가 config.json을 잡고 있는 것처럼, 처음 times번의 읽기를 실패시킨다."""
+    real_read_bytes = Path.read_bytes
+    reads = []
+
+    def read_bytes(self):
+        if self.name == "config.json":
+            reads.append(1)
+            if len(reads) <= times:
+                raise PermissionError(13, "locked")
+        return real_read_bytes(self)
+
+    monkeypatch.setattr(Path, "read_bytes", read_bytes)
+    monkeypatch.setattr(config_mod.time, "sleep", lambda seconds: None)
+
+
+def test_modify_keeps_other_fields_when_file_is_briefly_locked(tmp_path, monkeypatch):
+    """예전엔 읽기가 한 번만 막혀도 기본값에 한 필드만 고쳐 저장해서, 사용자의 설정이
+    통째로 기본값으로 바뀌었다."""
+    monkeypatch.setattr(config_mod, "config_path", lambda: tmp_path / "config.json")
+    config_mod.Config(refresh_seconds=300, language="en", theme="dark").save()
+    _lock_config_reads(monkeypatch, times=2)
+
+    config_mod.Config.modify(lambda cfg: setattr(cfg, "strip_visible", False))
+
+    assert config_mod.Config.load() == config_mod.Config(
+        refresh_seconds=300, language="en", theme="dark", strip_visible=False
+    )
+
+
+def test_modify_does_not_save_when_file_stays_locked(tmp_path, monkeypatch):
+    fake_path = tmp_path / "config.json"
+    monkeypatch.setattr(config_mod, "config_path", lambda: fake_path)
+    config_mod.Config(refresh_seconds=300, language="en").save()
+    before = fake_path.stat()
+    _lock_config_reads(monkeypatch, times=1000)
+
+    with pytest.raises(PermissionError):
+        config_mod.Config.modify(lambda cfg: setattr(cfg, "strip_visible", False))
+
+    # 저장은 새 파일로 바꿔치기하는 방식이라, 저장했다면 파일 번호나 수정 시각이 달라진다.
+    after = fake_path.stat()
+    assert (after.st_ino, after.st_mtime_ns) == (before.st_ino, before.st_mtime_ns), "읽지 못한 설정 위에 저장했다"
+    # 화면을 그리는 쪽은 읽지 못해도 죽지 않고 기본값으로 버틴다.
+    assert config_mod.Config.load() == config_mod.Config()

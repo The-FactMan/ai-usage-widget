@@ -50,13 +50,23 @@ class Config:
 
     @classmethod
     def load(cls) -> "Config":
+        """화면을 그리는 쪽이 쓴다. 파일을 읽지 못해도 예외 없이 기본값을 돌려준다."""
+        try:
+            return cls._read()
+        except OSError:
+            return cls()
+
+    @classmethod
+    def _read(cls) -> "Config":
+        """파일을 읽지 못하면(OSError) 기본값으로 넘기지 않고 예외를 올린다 --
+        modify()가 그 기본값을 저장하면 사용자의 설정이 통째로 사라진다."""
         path = config_path()
         if not path.exists():
             return cls()
+        with _file_lock:
+            raw = _retry_while_locked(path.read_bytes)
         try:
-            with _file_lock:
-                text = path.read_text(encoding="utf-8")
-            data = json.loads(text)
+            data = json.loads(raw.decode("utf-8"))
             # config.json은 "마지막으로 저장했던 버전이 무엇이든" 공유해서
             # 쓰는 파일이다. 그런데 예전 버전(예: language 필드가 아직
             # 없던 버전)이 최신 버전이 저장한 파일을 읽으면, 파이썬의
@@ -106,7 +116,7 @@ class Config:
             try:
                 with os.fdopen(fd, "w", encoding="utf-8") as f:
                     f.write(content)
-                _replace_with_retry(tmp_name, path)
+                _retry_while_locked(lambda: os.replace(tmp_name, path))
             except BaseException:
                 try:
                     os.unlink(tmp_name)
@@ -118,23 +128,23 @@ class Config:
     def modify(cls, mutate: Callable[["Config"], None]) -> "Config":
         """최신 config.json을 읽어서 mutate(config)로 원하는 필드만 고치고
         바로 저장한다 -- 읽기부터 저장까지 락 하나로 묶여 있어서, 다른
-        스레드가 그 사이에 저장한 값을 모르고 덮어쓰는 일이 없다."""
+        스레드가 그 사이에 저장한 값을 모르고 덮어쓰는 일이 없다. 파일을 읽지
+        못하면 저장하지 않고 OSError를 던진다."""
         with _file_lock:
-            config = cls.load()
+            config = cls._read()
             mutate(config)
             config.save()
             return config
 
 
-def _replace_with_retry(src: str, dst) -> None:
+def _retry_while_locked(action: Callable):
     """Windows에서는 백신/검색 색인기 같은 다른 프로세스가 config.json을
-    잠깐 열어두고 있으면 os.replace가 PermissionError로 실패할 수 있다(같은
+    잠깐 열어두고 있으면 읽기와 os.replace가 PermissionError로 실패할 수 있다(같은
     프로세스 안의 읽기는 _file_lock이 막아주지만, 다른 프로세스는 못 막는다).
     이런 잠금은 보통 수십 밀리초 안에 풀리니, 몇 번만 다시 시도해본다."""
     for attempt in range(5):
         try:
-            os.replace(src, dst)
-            return
+            return action()
         except PermissionError:
             if attempt == 4:
                 raise
