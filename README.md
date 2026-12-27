@@ -203,7 +203,7 @@ PC를 켤 때 자동으로 실행할지 여부를 설정에서 켜고 끌 수 �
 
 ## 📥 다운로드
 
-Python 설치 없이 바로 쓸 수 있는 빌드입니다. 아래 링크는 항상 **최신 릴리즈**를 가리킵니다.
+Python 설치 없이 바로 쓸 수 있는 빌드입니다. Windows 링크는 항상 **최신 릴리즈**를, macOS 링크는 Mac 파일이 모두 올라간 마지막 버전인 **v0.6.2**를 가리킵니다.
 
 <div align="center">
 
@@ -211,8 +211,8 @@ Python 설치 없이 바로 쓸 수 있는 빌드입니다. 아래 링크는 항
 | :---: | :---: | :---: |
 | 💻 Windows | 설치형 (.msi, 시작 메뉴·바탕화면 바로가기 생성) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget.msi)** |
 | 💻 Windows | 포터블 (.zip) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-win.zip)** |
-| 🍎 macOS (Apple Silicon) | 디스크 이미지 (.dmg) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.dmg)** |
-| 🍎 macOS (Apple Silicon) | 앱 번들 (.zip) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.zip)** |
+| 🍎 macOS (Apple Silicon) | 디스크 이미지 (.dmg, v0.6.2) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/download/v0.6.2/AIUsageWidget-mac.dmg)** |
+| 🍎 macOS (Apple Silicon) | 앱 번들 (.zip, v0.6.2) | **[다운로드](https://github.com/The-FactMan/ai-usage-widget/releases/download/v0.6.2/AIUsageWidget-mac.zip)** |
 
 </div>
 

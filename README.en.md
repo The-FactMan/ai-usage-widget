@@ -205,7 +205,7 @@ Detects if it's already running and quits quietly after letting you know, instea
 
 ## 📥 Download
 
-No Python install needed — these are ready-to-run builds. The links below always point to the **latest release**.
+No Python install needed — these are ready-to-run builds. The Windows links always point to the **latest release**; the macOS links point to **v0.6.2**, the last version with a complete macOS build.
 
 <div align="center">
 
@@ -213,8 +213,8 @@ No Python install needed — these are ready-to-run builds. The links below alwa
 | :---: | :---: | :---: |
 | 💻 Windows | Installer (.msi, adds Start Menu / desktop shortcuts) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget.msi)** |
 | 💻 Windows | Portable (.zip) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-win.zip)** |
-| 🍎 macOS (Apple Silicon) | Disk image (.dmg) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.dmg)** |
-| 🍎 macOS (Apple Silicon) | App bundle (.zip) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/latest/download/AIUsageWidget-mac.zip)** |
+| 🍎 macOS (Apple Silicon) | Disk image (.dmg, v0.6.2) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/download/v0.6.2/AIUsageWidget-mac.dmg)** |
+| 🍎 macOS (Apple Silicon) | App bundle (.zip, v0.6.2) | **[Download](https://github.com/The-FactMan/ai-usage-widget/releases/download/v0.6.2/AIUsageWidget-mac.zip)** |
 
 </div>
 
